@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מידע נוסף - Omnisend עבור משתמשי Yotpo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .rtl {
+            direction: rtl;
+        }
+        /* Style for active tab */
+        .tab-active {
+            border-bottom-color: #3b82f6; /* blue-600 */
+            color: #1e40af; /* blue-800 */
+            font-weight: 700;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Animations & Interactivity --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #copy-notification {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1f2937; /* gray-800 */
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 100;
+            transition: bottom 0.5s ease-in-out;
+            font-weight: 600;
+        }
+        #copy-notification.show {
+            bottom: 40px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 rtl">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-8 space-x-reverse">
+                <a href="#"><img src="https://storage.googleapis.com/gemini-prod-us-central1-8389/v1/files/imgi_1_omnisend_logo_dark.webp-40253eb5-0046-4ab6-ad38-188df606417c" alt="לוגו Omnisend" class="h-7 w-auto"></a>
+            </div>
+            <div class="flex items-center">
+                <a href="#" class="bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                    חזרה לעמוד הראשי
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Tab Navigation -->
+        <div class="border-b-2 border-gray-200 mb-12 fade-in-section">
+            <nav class="-mb-0.5 flex justify-center space-x-6 space-x-reverse" aria-label="Tabs">
+                <button onclick="showTab('benefits')" class="tab-button py-4 px-1 border-b-2 text-lg font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors duration-300 tab-active">
+                    הטבות למשתמשי Yotpo
+                </button>
+                <button onclick="showTab('comparison')" class="tab-button py-4 px-1 border-b-2 text-lg font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors duration-300">
+                    השוואה מול Flashy
+                </button>
+                <button onclick="showTab('articles')" class="tab-button py-4 px-1 border-b-2 text-lg font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors duration-300">
+                    כלי AI לשיווק ✨
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="benefits" class="tab-content">
+            <!-- Benefits content -->
+             <div class="text-center mb-12 fade-in-section">
+                <h1 class="text-4xl font-extrabold text-gray-900">הטבות בלעדיות למשתמשי Yotpo</h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    המעבר ל-Omnisend הוא לא רק שדרוג טכנולוגי, אלא הזדמנות עסקית המותאמת במיוחד עבור סוחרים ישראלים.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto fade-in-section">
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-3">שמירה על תמחור קיים</h3>
+                    <p>אנו מבינים את החשיבות של ניהול תקציב ותזרים מזומנים. לכן, אנו מתחייבים לכבד את תנאי התמחור שלכם מ-Yotpo למשך שנה לפחות, ומבטיחים לכם מעבר חלק ללא הפתעות בעלויות.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-3">העברת VIP ללא עלות</h3>
+                    <p>חסכו שעות עבודה יקרות ותנו למומחים שלנו לנהל את המעבר. בתוכניות מעל $250, תקבלו שירות מלא הכולל העברת אנשי קשר, פילוחים, אוטומציות מרכזיות, טפסי הרשמה ותבניות עיצוב.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V4a2 2 0 012-2h6.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V8z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-3">סינרגיה מלאה עם Yotpo</h3>
+                    <p>נצלו את העוצמה של הכלים שאתם כבר מכירים. האינטגרציה העמוקה מאפשרת לכם להשתמש בנתוני ביקורות ומועדון לקוחות כדי ליצור קמפיינים ממוקדים ומותאמים אישית ברמה הגבוהה ביותר.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300">
+                     <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600 mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h1a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.7 9.9l.01-.01M16.3 9.9l.01-.01M12 21a9 9 0 110-18 9 9 0 010 18z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-3">פלטפורמה מוכנה לצמיחה גלובלית</h3>
+                    <p>מוכרים ללקוחות באירופה או ארה"ב? הפלטפורמה שלנו כוללת כלים מובנים לתאימות לתקנות GDPR ו-TCPA, ומעניקה לכם שקט נפשי בזמן שהעסק שלכם חוצה גבולות.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparison" class="tab-content hidden">
+             <!-- Comparison content -->
+             <div class="text-center mb-12 fade-in-section">
+                <h1 class="text-4xl font-extrabold text-gray-900">Omnisend מול Flashy</h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    מהי הבחירה הנכונה עבור עסק איקומרס ישראלי בצמיחה?
+                </p>
+            </div>
+            <div class="max-w-4xl mx-auto overflow-x-auto fade-in-section">
+                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-lg">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="text-right p-4 font-bold text-lg">תכונה</th>
+                            <th class="text-center p-4 font-bold text-lg text-blue-700">Omnisend</th>
+                            <th class="text-center p-4 font-bold text-lg">Flashy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50 transition-colors duration-200">
+                            <td class="p-4 font-semibold">התמחות באיקומרס</td>
+                            <td class="p-4 text-center text-green-600 font-semibold">התמחות מלאה וייעודית</td>
+                            <td class="p-4 text-center">פלטפורמה כללית לשיווק</td>
+                        </tr>
+                        <tr class="border-b bg-blue-50 hover:bg-blue-100 transition-colors duration-200">
+                            <td class="p-4 font-semibold">אינטגרציה עם Yotpo</td>
+                            <td class="p-4 text-center text-green-600 font-semibold">שותף רשמי עם אינטגרציה עמוקה</td>
+                            <td class="p-4 text-center">חיבור סטנדרטי (אם קיים)</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50 transition-colors duration-200">
+                            <td class="p-4 font-semibold">תמיכה במעבר מ-Yotpo</td>
+                            <td class="p-4 text-center text-green-600 font-semibold">שירות ייעודי ללא עלות</td>
+                            <td class="p-4 text-center">לא קיים</td>
+                        </tr>
+                         <tr class="border-b bg-blue-50 hover:bg-blue-100 transition-colors duration-200">
+                            <td class="p-4 font-semibold">קלות שימוש</td>
+                            <td class="p-4 text-center">ממשק אינטואיטיבי ומהיר</td>
+                            <td class="p-4 text-center">ממשק עם אפשרויות רבות</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50 transition-colors duration-200">
+                            <td class="p-4 font-semibold">יכולות AI</td>
+                            <td class="p-4 text-center">כלים מובנים ליצירת תוכן ופילוח</td>
+                            <td class="p-4 text-center">יכולות מוגבלות יותר</td>
+                        </tr>
+                        <tr class="bg-blue-50 hover:bg-blue-100 transition-colors duration-200">
+                            <td class="p-4 font-semibold">תמיכה גלובלית 24/7</td>
+                            <td class="p-4 text-center text-green-600 font-semibold">✓</td>
+                            <td class="p-4 text-center">מוגבל לשעות פעילות מקומיות</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-8 bg-green-50 border-r-4 border-green-500 p-6 rounded-lg fade-in-section">
+                    <h4 class="font-bold text-lg">בשורה התחתונה:</h4>
+                    <p class="mt-2">בעוד ש-Flashy היא מערכת ישראלית טובה, עבור לקוחות Yotpo המעוניינים במעבר החלק ביותר, באינטגרציה העמוקה ביותר וביכולות איקומרס מתקדמות, Omnisend היא הבחירה האסטרטגית הברורה.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="articles" class="tab-content hidden">
+            <!-- New Gemini AI Tools Section -->
+            <div class="text-center mb-12 fade-in-section">
+                <h1 class="text-4xl font-extrabold text-gray-900">כלי AI לשיווק ✨</h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    שדרגו את השיווק שלכם עם כלים חכמים ליצירת תוכן. הזינו פרטים וקבלו רעיונות מבריקים תוך שניות.
+                </p>
+            </div>
+
+            <!-- How it works Section -->
+            <div class="bg-blue-50 rounded-2xl p-8 lg:p-12 my-16 fade-in-section">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">איך זה עובד?</h2>
+                    <p class="mt-3 text-lg text-gray-600">יצירת תוכן שיווקי מבריק ב-3 צעדים פשוטים:</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-white text-blue-600 shadow-md mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">1. תארו את המטרה</h3>
+                        <p class="text-gray-600">ספרו בקצרה על המבצע, המוצר או הקמפיין שאתם רוצים לקדם.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-white text-blue-600 shadow-md mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">2. לחצו על הכפתור</h3>
+                        <p class="text-gray-600">ה-AI שלנו ינתח את הבקשה וייצר עבורכם מספר הצעות תוך שניות.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-white text-blue-600 shadow-md mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">3. העתיקו והשתמשו</h3>
+                        <p class="text-gray-600">בחרו את הנוסח שהכי אהבתם, העתיקו אותו והדביקו בקמפיין.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+                <!-- Email Subject Line Generator -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 fade-in-section">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-4">מחולל שורות נושא למייל ✨</h2>
+                    <p class="text-gray-600 mb-4">תארו בקצרה את המבצע, המוצר או המסר שתרצו לקדם, וה-AI ייצור עבורכם 5 הצעות קליטות.</p>
+                    <div class="relative">
+                        <textarea id="subject-input" class="w-full p-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition-shadow duration-200" rows="3" placeholder="לדוגמה: 20% הנחה על כל קולקציית הקיץ החדשה"></textarea>
+                        <button id="clear-subject-btn" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 hidden" title="נקה">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <button id="generate-subject-btn" class="mt-4 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                        צרו שורות נושא
+                    </button>
+                    <div id="subject-output" class="mt-6"></div>
+                </div>
+
+                <!-- SMS Content Generator -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 fade-in-section">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-4">מחולל תוכן לקמפיין SMS ✨</h2>
+                    <p class="text-gray-600 mb-4">צריכים נוסח קצר וקולע ל-SMS? ספרו לנו על מה הקמפיין וקבלו 3 גרסאות מנצחות.</p>
+                    <div class="relative">
+                        <textarea id="sms-input" class="w-full p-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition-shadow duration-200" rows="3" placeholder="לדוגמה: מבצע סופשבוע! משלוח חינם על כל ההזמנות מעל 200 שח"></textarea>
+                        <button id="clear-sms-btn" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 hidden" title="נקה">
+                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <button id="generate-sms-btn" class="mt-4 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                        צרו תוכן ל-SMS
+                    </button>
+                    <div id="sms-output" class="mt-6"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 Omnisend. כל הזכויות שמורות.</p>
+            <p class="mt-2 text-gray-400">Omnisend - שותף מועדף של Yotpo.</p>
+        </div>
+    </footer>
+
+    <div id="copy-notification">הועתק!</div>
+
+    <script>
+        // --- Tab Functionality ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function showTab(tabId) {
+            tabContents.forEach(content => {
+                content.id === tabId ? content.classList.remove('hidden') : content.classList.add('hidden');
+            });
+            tabButtons.forEach(button => {
+                button.getAttribute('onclick').includes(`'${tabId}'`) ? button.classList.add('tab-active') : button.classList.remove('tab-active');
+            });
+        }
+
+        // --- Gemini API Integration ---
+        const subjectBtn = document.getElementById('generate-subject-btn');
+        const smsBtn = document.getElementById('generate-sms-btn');
+        const subjectInput = document.getElementById('subject-input');
+        const smsInput = document.getElementById('sms-input');
+        const subjectOutput = document.getElementById('subject-output');
+        const smsOutput = document.getElementById('sms-output');
+
+        // Function to call the Gemini API
+        async function callGeminiAPI(prompt) {
+            const apiKey = ""; // This will be handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                return result.candidates[0].content.parts[0].text;
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                return "אירעה שגיאה. אנא נסו שוב מאוחר יותר.";
+            }
+        }
+
+        // Event listener for subject line generation
+        subjectBtn.addEventListener('click', async () => {
+            if (!subjectInput.value.trim()) return;
+
+            const originalBtnText = subjectBtn.textContent;
+            subjectBtn.disabled = true;
+            subjectBtn.innerHTML = `<span class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24"></span> טוען...`;
+            subjectOutput.innerHTML = '<div class="loader"></div>';
+
+            const userPrompt = subjectInput.value;
+            const systemPrompt = `אתה מומחה שיווק באיקומרס ישראלי. צור 5 שורות נושא קצרות, קליטות וממירות למייל שיווקי בעברית עבור המוצר או המבצע הבא. הצג כל שורת נושא בנפרד, מופרדת באמצעות התו '|'. אל תוסיף מספור או טקסט מקדים. לדוגמה: הצעה מיוחדת!|אל תפספסו את זה|הקיץ כבר כאן|מבצע לזמן מוגבל|רק היום: 20% הנחה. המבצע הוא: ${userPrompt}`;
+
+            try {
+                const response = await callGeminiAPI(systemPrompt);
+                displayResults(response, subjectOutput);
+            } catch (error) {
+                subjectOutput.innerHTML = `<p class="text-red-500">שגיאה ביצירת התוכן. נסו שוב.</p>`;
+            } finally {
+                subjectBtn.disabled = false;
+                subjectBtn.textContent = originalBtnText;
+            }
+        });
+
+        // Event listener for SMS content generation
+        smsBtn.addEventListener('click', async () => {
+            if (!smsInput.value.trim()) return;
+
+            const originalBtnText = smsBtn.textContent;
+            smsBtn.disabled = true;
+            smsBtn.innerHTML = `<span class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24"></span> טוען...`;
+            smsOutput.innerHTML = '<div class="loader"></div>';
+
+            const userPrompt = smsInput.value;
+            const systemPrompt = `אתה קופירייטר מומחה לשיווק ב-SMS בישראל. צור 3 נוסחים שונים לקמפיין SMS קצר וקולע בעברית. כל נוסח צריך להיות עד 160 תווים, לכלול קריאה לפעולה ברורה וקישור גנרי (לדוגמה: yourshop.co/sale). הצג כל נוסח בנפרד, מופרד באמצעות התו '|'. אל תוסיף מספור או טקסט מקדים. הקמפיין הוא על: ${userPrompt}`;
+
+            try {
+                const response = await callGeminiAPI(systemPrompt);
+                displayResults(response, smsOutput);
+            } catch (error) {
+                smsOutput.innerHTML = `<p class="text-red-500">שגיאה ביצירת התוכן. נסו שוב.</p>`;
+            } finally {
+                smsBtn.disabled = false;
+                smsBtn.textContent = originalBtnText;
+            }
+        });
+
+        // --- Clear Button Functionality ---
+        const clearSubjectBtn = document.getElementById('clear-subject-btn');
+        const clearSmsBtn = document.getElementById('clear-sms-btn');
+
+        subjectInput.addEventListener('input', () => {
+            clearSubjectBtn.classList.toggle('hidden', !subjectInput.value);
+        });
+        smsInput.addEventListener('input', () => {
+            clearSmsBtn.classList.toggle('hidden', !smsInput.value);
+        });
+
+        clearSubjectBtn.addEventListener('click', () => {
+            subjectInput.value = '';
+            clearSubjectBtn.classList.add('hidden');
+        });
+        clearSmsBtn.addEventListener('click', () => {
+            smsInput.value = '';
+            clearSmsBtn.classList.add('hidden');
+        });
+
+        // Function to display results in the UI
+        function displayResults(response, outputElement) {
+            outputElement.innerHTML = '';
+            const items = response.split('|').filter(item => item.trim() !== '');
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-gray-100 p-4 rounded-lg mb-3 flex justify-between items-center';
+
+                const textSpan = document.createElement('span');
+                textSpan.textContent = item.trim();
+                textSpan.className = 'flex-grow';
+
+                const copyButton = document.createElement('button');
+                copyButton.innerHTML = '<svg class="w-5 h-5 text-gray-500 hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>';
+                copyButton.title = "העתק";
+                copyButton.className = 'mr-4 focus:outline-none';
+                copyButton.onclick = () => copyToClipboard(item.trim(), copyButton);
+
+                card.appendChild(textSpan);
+                card.appendChild(copyButton);
+                outputElement.appendChild(card);
+            });
+        }
+
+        // Function to copy text to clipboard
+        function copyToClipboard(text, button) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+
+                // Visual feedback on button
+                const originalIcon = button.innerHTML;
+                button.innerHTML = '<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                setTimeout(() => { button.innerHTML = originalIcon; }, 2000);
+
+                // Show notification toast
+                const notification = document.getElementById('copy-notification');
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- Scroll Animation Observer ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+    </script>
+
+</body>
+</html>
